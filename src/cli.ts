@@ -11,6 +11,7 @@ Usage: $0 [options] <file/glob ...>
 By default, output is written to stdout. (use --write option to edit files in-place)
 `
     )
+    // Let pgFormatter apply its own defaults after reading the configuration.
     .options({
       write: {
         type: "boolean",
@@ -18,8 +19,7 @@ By default, output is written to stdout. (use --write option to edit files in-pl
       },
       spaces: {
         type: "number",
-        default: 4,
-        describe: "Number of spaces to indent the code",
+        describe: "Number of spaces to indent the code (default: 4)",
       },
       tabs: {
         type: "boolean",
@@ -39,8 +39,7 @@ By default, output is written to stdout. (use --write option to edit files in-pl
       },
       commaEnd: {
         type: "boolean",
-        default: true,
-        describe: "Use trailing comma in parameter list",
+        describe: "Use trailing comma in parameter list (default: true)",
       },
       noComment: {
         type: "boolean",
@@ -53,21 +52,18 @@ By default, output is written to stdout. (use --write option to edit files in-pl
       },
       functionCase: {
         type: "string",
-        default: "unchanged",
         choices: ["unchanged", "lowercase", "uppercase", "capitalize"],
-        describe: "Case to use for function names",
+        describe: "Case to use for function names (default: unchanged)",
       },
       keywordCase: {
         type: "string",
-        default: "uppercase",
         choices: ["unchanged", "lowercase", "uppercase", "capitalize"],
-        describe: "Case to use for reserved keywords",
+        describe: "Case to use for reserved keywords (default: uppercase)",
       },
       typeCase: {
         type: "string",
-        default: "lowercase",
         choices: ["unchanged", "lowercase", "uppercase", "capitalize"],
-        describe: "Case to use for data type names",
+        describe: "Case to use for data type names (default: lowercase)",
       },
       formatType: {
         type: "boolean",

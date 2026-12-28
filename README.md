@@ -102,6 +102,8 @@ Options:
                                                         [number] [default: "25"]
 ```
 
+Formatting defaults are applied by pgFormatter after reading its configuration. Values in the configuration file take effect unless the corresponding CLI option is explicitly supplied.
+
 ## Module usage
 
 psqlformat can also be used as a module so that it can be integrated into an existing project.  Simply install it locally like this:
