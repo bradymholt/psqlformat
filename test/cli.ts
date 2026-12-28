@@ -103,6 +103,46 @@ FROM
 `);
   });
 
+  it("does not override config file values with implicit CLI defaults", function () {
+    let output = checkOutput(() => {
+      cli.exec(["--configFile=test/support/pg_format_custom.conf", "test/support/query_custom_config.sql"]);
+    });
+
+    expect(output.errors).to.be.empty;
+    expect(output.logs[0]).to.equal(`\
+select
+  UPPER('x')
+  , CAST(1 as INTEGER)
+from
+  people;
+
+`);
+  });
+
+  it("lets explicit CLI options override config file values", function () {
+    let output = checkOutput(() => {
+      cli.exec([
+        "--configFile=test/support/pg_format_custom.conf",
+        "--spaces=4",
+        "--commaEnd",
+        "--functionCase=lowercase",
+        "--keywordCase=uppercase",
+        "--typeCase=lowercase",
+        "test/support/query_custom_config.sql",
+      ]);
+    });
+
+    expect(output.errors).to.be.empty;
+    expect(output.logs[0]).to.equal(`\
+SELECT
+    upper('x'),
+    cast(1 AS integer)
+FROM
+    people;
+
+`);
+  });
+
   it("uses the pgFormatterPath option", function () {
     let output = checkOutput(() => {
       cli.exec(["--pgFormatterPath=test/support/hello_world", queryFilePath]);
